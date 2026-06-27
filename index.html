@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Virtual Assistant · SEO Specialist · AI Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0F;
+    --navy: #0D2137;
+    --gold: #C9A84C;
+    --gold-light: #E8C96C;
+    --white: #FFFFFF;
+    --off-white: #F8F6F0;
+    --muted: #6B7280;
+    --border: #E5E0D8;
+    --display: 'Cormorant Garant', Georgia, serif;
+    --body: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--off-white);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLL PROGRESS ── */
+  #scroll-bar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 3px;
+    height: 0%;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    z-index: 9999;
+    transition: height 0.1s linear;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(248,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  nav.scrolled { border-color: var(--border); box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--black);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--black);
+    color: var(--white) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--navy); color: var(--white) !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { width: 24px; height: 2px; background: var(--black); transition: 0.3s; display: block; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    gap: 4rem;
+    background: var(--off-white);
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.12;
+    color: var(--black);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.75rem;
+  }
+  .hero-title em { font-style: italic; color: var(--navy); }
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--navy); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    border: 1.5px solid var(--black);
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    border-radius: 2px;
+  }
+  .btn-outline:hover { background: var(--black); color: var(--white); transform: translateY(-2px); }
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .hero-photo-frame {
+    position: relative;
+    width: 400px;
+    max-width: 100%;
+  }
+  .hero-photo-bg {
+    position: absolute;
+    top: 20px; left: 20px;
+    right: -20px; bottom: -20px;
+    background: var(--navy);
+    border-radius: 4px;
+    z-index: 0;
+  }
+  .hero-photo-gold {
+    position: absolute;
+    top: -12px; right: -12px;
+    width: 80px; height: 80px;
+    border-top: 3px solid var(--gold);
+    border-right: 3px solid var(--gold);
+    z-index: 2;
+    border-radius: 0 4px 0 0;
+  }
+  .hero-photo-gold-bl {
+    position: absolute;
+    bottom: -12px; left: -12px;
+    width: 80px; height: 80px;
+    border-bottom: 3px solid var(--gold);
+    border-left: 3px solid var(--gold);
+    z-index: 2;
+    border-radius: 0 0 0 4px;
+  }
+  .hero-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    background: linear-gradient(135deg, #1a2a3a, #0D2137);
+  }
+  .hero-photo-placeholder {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #162030, #0D2137);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: rgba(255,255,255,0.4);
+  }
+  .hero-photo-placeholder svg { width: 64px; height: 64px; opacity: 0.3; }
+  .hero-photo-placeholder p { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1;
+  }
+  .hero-stat-num span { color: var(--gold); }
+  .hero-stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5%; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-label::after { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--black);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--navy); }
+  .section-sub { font-size: 0.95rem; color: var(--muted); max-width: 560px; line-height: 1.8; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3.5rem;
+  }
+  .about-text p {
+    font-size: 1rem;
+    color: #374151;
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+  }
+  .about-text p strong { color: var(--black); font-weight: 600; }
+  .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .about-value {
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .about-value:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .about-value-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .about-value-title { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; color: var(--black); }
+  .about-image-side { position: relative; }
+  .about-feature-box {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 2.5rem;
+    color: var(--white);
+  }
+  .about-feature-box h3 {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+  .mission-list { list-style: none; }
+  .mission-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.8);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    line-height: 1.6;
+  }
+  .mission-list li:last-child { border: none; }
+  .mission-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0; }
+
+  /* ── IMPACT DASHBOARD ── */
+  #impact { background: var(--black); color: var(--white); }
+  #impact .section-label { color: var(--gold); }
+  #impact .section-label::after { background: var(--gold); }
+  #impact .section-title { color: var(--white); }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 3.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .impact-card {
+    padding: 3rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .impact-card:last-child { border-right: none; }
+  .impact-card:hover { background: rgba(201,168,76,0.07); }
+  .impact-num {
+    font-family: var(--display);
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .impact-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+  /* ── HOW I WORK ── */
+  #how { background: var(--off-white); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 3.5rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 3rem;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent, var(--gold));
+    opacity: 0.4;
+  }
+  .process-step { padding: 0 1.5rem 0 0; position: relative; }
+  .process-num {
+    width: 56px; height: 56px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    background: var(--off-white);
+    position: relative;
+    z-index: 1;
+  }
+  .process-step-title { font-size: 1rem; font-weight: 600; color: var(--black); margin-bottom: 0.5rem; }
+  .process-step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── MY WORK (PROJECTS) ── */
+  #work { background: var(--white); }
+  .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 3.5rem; }
+  .work-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+  .work-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-color: var(--gold); }
+  .work-card-header {
+    background: var(--navy);
+    padding: 1.75rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .work-industry {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .work-card-body { padding: 2rem; }
+  .work-card-title { font-family: var(--display); font-size: 1.45rem; font-weight: 600; color: var(--black); margin-bottom: 1.25rem; }
+  .work-row { margin-bottom: 1rem; }
+  .work-row-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+  .work-row-val { font-size: 0.88rem; color: #374151; line-height: 1.6; }
+  .metric-row {
+    display: flex;
+    gap: 1rem;
+    margin: 1.5rem 0 1.25rem;
+    padding: 1.25rem;
+    background: var(--off-white);
+    border-radius: 4px;
+    flex-wrap: wrap;
+  }
+  .metric-item { text-align: center; flex: 1; min-width: 80px; }
+  .metric-before { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .metric-arrow { font-size: 1rem; color: var(--gold); margin: 0.2rem 0; }
+  .metric-after { font-size: 1.1rem; font-weight: 600; color: var(--navy); font-family: var(--display); }
+  .work-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tool-chip {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--off-white); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+  .service-card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .service-card:hover::before { opacity: 1; }
+  .service-card.coming-soon { opacity: 0.8; }
+  .service-icon { font-size: 2.2rem; margin-bottom: 1.25rem; }
+  .coming-badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+  .service-title { font-family: var(--display); font-size: 1.5rem; font-weight: 600; color: var(--black); margin-bottom: 0.75rem; }
+  .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
+  .service-list { list-style: none; }
+  .service-list li {
+    font-size: 0.84rem;
+    color: #374151;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .service-list li:last-child { border: none; }
+  .service-list li::before { content: '—'; color: var(--gold); font-size: 0.7rem; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--white); }
+  .skills-header { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; margin-bottom: 3.5rem; }
+  .skills-categories { display: flex; flex-direction: column; gap: 2.5rem; }
+  .skill-cat-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .skill-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--black);
+    background: var(--off-white);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .skill-badge:hover { border-color: var(--gold); background: var(--white); transform: translateY(-2px); }
+  .skill-badge-icon { font-size: 1rem; }
+
+  /* ── DAY IN MY WORKFLOW ── */
+  #workflow { background: var(--navy); color: var(--white); }
+  #workflow .section-label { color: var(--gold); }
+  #workflow .section-label::after { background: var(--gold); }
+  #workflow .section-title { color: var(--white); }
+  #workflow .section-sub { color: rgba(255,255,255,0.6); }
+  .workflow-timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .workflow-block {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 1.75rem 1.25rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .workflow-block:hover { background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.3); }
+  .workflow-time { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .workflow-task { font-size: 0.88rem; font-weight: 500; color: var(--white); margin-bottom: 0.5rem; }
+  .workflow-tools-row { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--off-white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 2.25rem;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,0.08); }
+  .testimonial-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; }
+  .testimonial-quote {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--black);
+    line-height: 1.65;
+    flex: 1;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .testimonial-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .testimonial-name { font-size: 0.85rem; font-weight: 600; color: var(--black); }
+  .testimonial-role { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── WHY WORK WITH ME ── */
+  #why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+  .why-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .why-item:hover { border-color: var(--gold); background: var(--off-white); }
+  .why-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .why-title { font-size: 0.92rem; font-weight: 600; color: var(--black); margin-bottom: 0.25rem; }
+  .why-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+  .why-cta-box {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 3rem 2.5rem;
+    color: var(--white);
+    text-align: center;
+  }
+  .why-cta-box h3 {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .why-cta-box p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 2rem; }
+  .btn-gold {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── CURRENTLY LEARNING ── */
+  #learning { background: var(--off-white); }
+  .learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+  .learning-card {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .learning-card::after {
+    content: 'In Progress';
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+  }
+  .learning-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .learning-title { font-size: 1rem; font-weight: 600; color: var(--black); margin-bottom: 0.5rem; }
+  .learning-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
+  .learning-progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .learning-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 100px;
+    transition: width 1s ease;
+  }
+  .learning-pct { font-size: 0.72rem; color: var(--muted); margin-top: 0.4rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--black); }
+  #contact .section-label { color: var(--gold); }
+  #contact .section-label::after { background: var(--gold); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-sub { color: rgba(255,255,255,0.55); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; margin-top: 3.5rem; align-items: start; }
+  .contact-channels { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-channel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--white);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .contact-channel:hover { background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.3); transform: translateX(4px); }
+  .contact-channel-icon { font-size: 1.5rem; }
+  .contact-channel-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-channel-val { font-size: 0.9rem; font-weight: 500; }
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .form-input, .form-textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    color: var(--white);
+    font-family: var(--body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+  .form-textarea { resize: vertical; min-height: 130px; }
+  .form-submit {
+    background: var(--gold);
+    color: var(--black);
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 2px;
+    font-family: var(--body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 3rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-brand { font-family: var(--display); font-size: 1.2rem; font-weight: 600; color: var(--white); }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.35); max-width: 380px; text-align: center; line-height: 1.6; }
+  .footer-right { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .workflow-timeline { grid-template-columns: repeat(3, 1fr); }
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    .impact-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; padding-top: 7rem; text-align: center; }
+    .hero-subtitle { margin: 0 auto 2.5rem; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { order: -1; }
+    .hero-photo-frame { width: 280px; }
+    .about-grid, .contact-grid, .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .work-grid, .testimonials-grid, .services-grid, .learning-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .workflow-timeline { grid-template-columns: 1fr 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .skills-header { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-mobile { display: none; flex-direction: column; background: var(--off-white); padding: 1.5rem 5%; border-top: 1px solid var(--border); }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a { font-size: 0.88rem; font-weight: 500; padding: 0.85rem 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--black); }
+    footer { flex-direction: column; text-align: center; }
+    .footer-tagline { text-align: center; }
+  }
+  @media (max-width: 480px) {
+    .impact-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .workflow-timeline { grid-template-columns: 1fr; }
+    .about-values { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div id="scroll-bar"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Your<span>.</span>Name</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#work" onclick="closeMenu()">My Work</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#impact" onclick="closeMenu()">Impact</a>
+  <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+  <a href="#contact" onclick="closeMenu()">Let's Connect</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Virtual Assistant · SEO Specialist · AI Automation</span>
+    <h1 class="hero-title">
+      Helping Businesses Grow Through <em>Smart Administration,</em> SEO, and Automation.
+    </h1>
+    <p class="hero-subtitle">
+      I help entrepreneurs and growing businesses save time, improve online visibility, and streamline operations — through efficient administrative support, strategic SEO, and emerging AI solutions.
+    </p>
+    <div class="hero-btns">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Work Together</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">50<span>+</span></div>
+        <div class="hero-stat-label">Projects Completed</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">30<span>+</span></div>
+        <div class="hero-stat-label">Clients Assisted</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">500<span>+</span></div>
+        <div class="hero-stat-label">Hours Saved</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-photo-frame">
+      <div class="hero-photo-bg"></div>
+      <div class="hero-photo-gold"></div>
+      <div class="hero-photo-gold-bl"></div>
+      <!-- Replace with your photo: <img src="your-photo.jpg" class="hero-photo" alt="Your Name"> -->
+      <div class="hero-photo-placeholder">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="22" r="14" stroke="white" stroke-width="2"/>
+          <path d="M8 58c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <p>Your Photo Here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="section-label">About Me</span>
+  <h2 class="section-title">The Person Behind<br><em>the Work</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Hello! I'm <strong>[Your Name]</strong> — a dedicated Virtual Assistant and SEO Specialist with a passion for helping businesses operate smarter, not harder. My journey began when I discovered that most entrepreneurs spend more time on operational tasks than on what truly matters: growing their vision.</p>
+      <p>With a background in administrative support and digital marketing, I've worked with clients across e-commerce, consulting, real estate, and startups — learning that every business, no matter its size, deserves <strong>systems that actually work.</strong></p>
+      <p>Today, I'm expanding into AI automation — because the future belongs to businesses that embrace efficiency tools early. My mission is simple: <strong>remove the friction that slows you down, so you can focus on the work only you can do.</strong></p>
+      <div class="about-values">
+        <div class="about-value">
+          <div class="about-value-icon">🎯</div>
+          <div class="about-value-title">Detail-Oriented</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-icon">⚡</div>
+          <div class="about-value-title">Results-Driven</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-icon">🔄</div>
+          <div class="about-value-title">Continuous Learner</div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-icon">🤝</div>
+          <div class="about-value-title">Client-First</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image-side reveal reveal-delay-2">
+      <div class="about-feature-box">
+        <h3>"Every great business runs on great systems."</h3>
+        <ul class="mission-list">
+          <li><span class="mission-dot"></span>Helping founders reclaim time through smart delegation and automation</li>
+          <li><span class="mission-dot"></span>Building SEO strategies that generate consistent, compounding organic traffic</li>
+          <li><span class="mission-dot"></span>Designing workflows that scale as your business grows</li>
+          <li><span class="mission-dot"></span>Staying ahead of AI tools so your business always has the edge</li>
+          <li><span class="mission-dot"></span>Treating every client's business as if it were my own</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT DASHBOARD -->
+<section id="impact">
+  <span class="section-label">Impact Dashboard</span>
+  <h2 class="section-title">Numbers That<br><em>Tell the Story</em></h2>
+  <div class="impact-grid">
+    <div class="impact-card reveal">
+      <div class="impact-num" data-target="50">0</div>
+      <div class="impact-label">Projects Completed</div>
+    </div>
+    <div class="impact-card reveal reveal-delay-1">
+      <div class="impact-num" data-target="30">0</div>
+      <div class="impact-label">Clients Assisted</div>
+    </div>
+    <div class="impact-card reveal reveal-delay-2">
+      <div class="impact-num" data-target="15">0</div>
+      <div class="impact-label">Tasks Automated</div>
+    </div>
+    <div class="impact-card reveal reveal-delay-3">
+      <div class="impact-num" data-target="500">0</div>
+      <div class="impact-label">Hours Saved for Clients</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section id="how">
+  <span class="section-label">My Process</span>
+  <h2 class="section-title">How I<br><em>Work</em></h2>
+  <p class="section-sub">A structured approach to every engagement — no guesswork, just a clear path from problem to results.</p>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="process-num">1</div>
+      <div class="process-step-title">Discovery</div>
+      <div class="process-step-desc">Deep-dive into your business goals, challenges, and current processes to understand exactly what you need.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="process-num">2</div>
+      <div class="process-step-title">Strategy</div>
+      <div class="process-step-desc">Design a tailored action plan with clear timelines, deliverables, and measurable KPIs.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="process-num">3</div>
+      <div class="process-step-title">Execution</div>
+      <div class="process-step-desc">Implement with precision — keeping you updated at every milestone, no surprises.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="process-num">4</div>
+      <div class="process-step-title">Results</div>
+      <div class="process-step-desc">Deliver measurable outcomes and refine the system to continue improving over time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MY WORK -->
+<section id="work">
+  <span class="section-label">Portfolio</span>
+  <h2 class="section-title">My<br><em>Work</em></h2>
+  <p class="section-sub">Real projects. Real results. Every engagement is focused on measurable impact — not just deliverables.</p>
+  <div class="work-grid">
+
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <span class="work-industry">E-Commerce · Fashion</span>
+        <span style="font-size:1.5rem;">🛍️</span>
+      </div>
+      <div class="work-card-body">
+        <h3 class="work-card-title">Organic Traffic Turnaround for Fashion Brand</h3>
+        <div class="work-row">
+          <div class="work-row-label">The Problem</div>
+          <div class="work-row-val">An online fashion retailer was spending thousands on paid ads with minimal organic presence and high customer acquisition costs.</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-item">
+            <div class="metric-before">Before: 800/mo</div>
+            <div class="metric-arrow">↓ → ↑</div>
+            <div class="metric-after">4,200/mo</div>
+            <div class="metric-before">Organic Visitors</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-before">Rank: Page 4+</div>
+            <div class="metric-arrow">↓ → ↑</div>
+            <div class="metric-after">Top 3</div>
+            <div class="metric-before">Target Keywords</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-row-label">Solution</div>
+          <div class="work-row-val">Full SEO audit, keyword strategy, on-page optimization, and content calendar spanning 90 days.</div>
+        </div>
+        <div class="work-tools">
+          <span class="tool-chip">SEMrush</span>
+          <span class="tool-chip">Ahrefs</span>
+          <span class="tool-chip">WordPress</span>
+          <span class="tool-chip">Google Analytics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-1">
+      <div class="work-card-header">
+        <span class="work-industry">Consulting · Operations</span>
+        <span style="font-size:1.5rem;">⚙️</span>
+      </div>
+      <div class="work-card-body">
+        <h3 class="work-card-title">Admin Overhaul for Solo Consultant</h3>
+        <div class="work-row">
+          <div class="work-row-label">The Problem</div>
+          <div class="work-row-val">A business consultant was drowning in scheduling, email management, and client follow-ups — losing 20+ hours/week to admin tasks.</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-item">
+            <div class="metric-before">20 hrs/week</div>
+            <div class="metric-arrow">↓</div>
+            <div class="metric-after">5 hrs/week</div>
+            <div class="metric-before">Admin Time</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-before">Before: Manual</div>
+            <div class="metric-arrow">→</div>
+            <div class="metric-after">Automated</div>
+            <div class="metric-before">3 Key Workflows</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-row-label">Solution</div>
+          <div class="work-row-val">Implemented ClickUp project management, automated email templates, and a Zapier workflow for client onboarding.</div>
+        </div>
+        <div class="work-tools">
+          <span class="tool-chip">ClickUp</span>
+          <span class="tool-chip">Zapier</span>
+          <span class="tool-chip">Google Workspace</span>
+          <span class="tool-chip">Notion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-header">
+        <span class="work-industry">Real Estate · Digital Presence</span>
+        <span style="font-size:1.5rem;">🏠</span>
+      </div>
+      <div class="work-card-body">
+        <h3 class="work-card-title">Local SEO Domination for Real Estate Agency</h3>
+        <div class="work-row">
+          <div class="work-row-label">The Problem</div>
+          <div class="work-row-val">A local real estate agency was invisible in search results despite years in business, losing leads to larger competitors.</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-item">
+            <div class="metric-before">0 leads/month</div>
+            <div class="metric-arrow">↑</div>
+            <div class="metric-after">18/month</div>
+            <div class="metric-before">Organic Leads</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-before">Not ranking</div>
+            <div class="metric-arrow">↑</div>
+            <div class="metric-after">#1 Local</div>
+            <div class="metric-before">Google Maps</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-row-label">Solution</div>
+          <div class="work-row-val">Google Business Profile optimization, local citation building, review strategy, and hyper-local content creation.</div>
+        </div>
+        <div class="work-tools">
+          <span class="tool-chip">Google Analytics</span>
+          <span class="tool-chip">SEMrush</span>
+          <span class="tool-chip">WordPress</span>
+          <span class="tool-chip">Canva</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-1">
+      <div class="work-card-header">
+        <span class="work-industry">SaaS Startup · Growth</span>
+        <span style="font-size:1.5rem;">🚀</span>
+      </div>
+      <div class="work-card-body">
+        <h3 class="work-card-title">Content & VA Support for Early-Stage SaaS</h3>
+        <div class="work-row">
+          <div class="work-row-label">The Problem</div>
+          <div class="work-row-val">A two-founder SaaS team needed operational support to scale without immediately hiring full-time staff.</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-item">
+            <div class="metric-before">1 blog/month</div>
+            <div class="metric-arrow">↑</div>
+            <div class="metric-after">8/month</div>
+            <div class="metric-before">SEO Content</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-before">Ad hoc tasks</div>
+            <div class="metric-arrow">→</div>
+            <div class="metric-after">Systems</div>
+            <div class="metric-before">Ops Structure</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-row-label">Solution</div>
+          <div class="work-row-val">Acted as fractional COO-lite — managing content calendar, vendor coordination, customer support inbox, and onboarding flows.</div>
+        </div>
+        <div class="work-tools">
+          <span class="tool-chip">Notion</span>
+          <span class="tool-chip">Asana</span>
+          <span class="tool-chip">ChatGPT</span>
+          <span class="tool-chip">Make.com</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="section-label">What I Offer</span>
+  <h2 class="section-title">Services Built<br><em>Around Your Goals</em></h2>
+  <p class="section-sub">Every service is designed to directly reduce your workload, increase visibility, or both.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🗂️</div>
+      <h3 class="service-title">Administrative Support</h3>
+      <p class="service-desc">Reclaim your calendar and mental bandwidth. I handle the tasks that eat your day so you can focus on high-value work.</p>
+      <ul class="service-list">
+        <li>Calendar & inbox management</li>
+        <li>Data entry & document preparation</li>
+        <li>Client communication & follow-ups</li>
+        <li>Project coordination & reporting</li>
+        <li>Travel & scheduling logistics</li>
+        <li>CRM management & updates</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">📈</div>
+      <h3 class="service-title">SEO Services</h3>
+      <p class="service-desc">Get found online by people actively looking for what you offer. My SEO approach is data-driven, sustainable, and built to compound.</p>
+      <ul class="service-list">
+        <li>Technical & on-page SEO audits</li>
+        <li>Keyword research & strategy</li>
+        <li>Content planning & optimization</li>
+        <li>Local SEO & Google Business</li>
+        <li>Backlink analysis & outreach</li>
+        <li>Monthly reporting & insights</li>
+      </ul>
+    </div>
+    <div class="service-card coming-soon reveal reveal-delay-2">
+      <div class="coming-badge">Coming Soon</div>
+      <div class="service-icon">🤖</div>
+      <h3 class="service-title">AI Automation Solutions</h3>
+      <p class="service-desc">Leverage intelligent automation to eliminate repetitive tasks, reduce errors, and scale your operations without scaling your headcount.</p>
+      <ul class="service-list">
+        <li>Workflow automation with Zapier & Make</li>
+        <li>AI-assisted content production</li>
+        <li>Chatbot & assistant setup</li>
+        <li>Process mapping & optimization</li>
+        <li>Tool integration & training</li>
+        <li>Custom prompt engineering</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS & TOOLS -->
+<section id="skills">
+  <span class="section-label">Skills & Tools</span>
+  <h2 class="section-title">My<br><em>Toolkit</em></h2>
+  <div class="skills-header">
+    <div>
+      <p style="font-size:0.95rem; color:var(--muted); line-height:1.8;">The tools I use daily to deliver efficient, high-quality work — across productivity, SEO, design, and automation.</p>
+    </div>
+    <div></div>
+  </div>
+  <div class="skills-categories">
+    <div>
+      <div class="skill-cat-label">Productivity & Project Management</div>
+      <div class="skill-badges">
+        <span class="skill-badge"><span class="skill-badge-icon">📧</span> Google Workspace</span>
+        <span class="skill-badge"><span class="skill-badge-icon">📊</span> Microsoft Office</span>
+        <span class="skill-badge"><span class="skill-badge-icon">✅</span> ClickUp</span>
+        <span class="skill-badge"><span class="skill-badge-icon">🎯</span> Asana</span>
+        <span class="skill-badge"><span class="skill-badge-icon">📋</span> Trello</span>
+        <span class="skill-badge"><span class="skill-badge-icon">📝</span> Notion</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-cat-label">SEO & Analytics</div>
+      <div class="skill-badges">
+        <span class="skill-badge"><span class="skill-badge-icon">📉</span> Google Analytics</span>
+        <span class="skill-badge"><span class="skill-badge-icon">🔍</span> SEMrush</span>
+        <span class="skill-badge"><span class="skill-badge-icon">🔗</span> Ahrefs</span>
+        <span class="skill-badge"><span class="skill-badge-icon">🌐</span> WordPress</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-cat-label">Design & Automation</div>
+      <div class="skill-badges">
+        <span class="skill-badge"><span class="skill-badge-icon">🎨</span> Canva</span>
+        <span class="skill-badge"><span class="skill-badge-icon">⚡</span> Zapier</span>
+        <span class="skill-badge"><span class="skill-badge-icon">🔁</span> Make.com</span>
+        <span class="skill-badge"><span class="skill-badge-icon">🤖</span> ChatGPT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY IN MY WORKFLOW -->
+<section id="workflow">
+  <span class="section-label">Behind the Scenes</span>
+  <h2 class="section-title">A Day in<br><em>My Workflow</em></h2>
+  <p class="section-sub">Structure and consistency are how I deliver reliable results — every single day.</p>
+  <div class="workflow-timeline">
+    <div class="workflow-block reveal">
+      <div class="workflow-time">8:00 AM</div>
+      <div class="workflow-task">Morning Inbox & Priority Review</div>
+      <div class="workflow-tools-row">Gmail · ClickUp · Notion</div>
+    </div>
+    <div class="workflow-block reveal reveal-delay-1">
+      <div class="workflow-time">9:00 AM</div>
+      <div class="workflow-task">SEO Reporting & Keyword Monitoring</div>
+      <div class="workflow-tools-row">SEMrush · Google Analytics · Ahrefs</div>
+    </div>
+    <div class="workflow-block reveal reveal-delay-2">
+      <div class="workflow-time">11:00 AM</div>
+      <div class="workflow-task">Content Creation & Optimization</div>
+      <div class="workflow-tools-row">WordPress · ChatGPT · Canva</div>
+    </div>
+    <div class="workflow-block reveal reveal-delay-3">
+      <div class="workflow-time">2:00 PM</div>
+      <div class="workflow-task">Client Tasks & Communication</div>
+      <div class="workflow-tools-row">Asana · Google Meet · Slack</div>
+    </div>
+    <div class="workflow-block reveal reveal-delay-4">
+      <div class="workflow-time">4:00 PM</div>
+      <div class="workflow-task">Automation Building & Learning</div>
+      <div class="workflow-tools-row">Zapier · Make.com · Coursework</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <span class="section-label">Client Words</span>
+  <h2 class="section-title">What Clients<br><em>Say</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"Working with [Name] transformed how our business operates. Our organic traffic tripled in four months and I finally stopped dreading Monday mornings. Genuinely impressive."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AK</div>
+        <div>
+          <div class="testimonial-name">Alex Kim</div>
+          <div class="testimonial-role">Founder, Bloom & Co.</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"I hired [Name] for admin support and ended up with an entire operations system. She thought of things I didn't even know I needed. Highly, highly recommend."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">MR</div>
+        <div>
+          <div class="testimonial-name">Marcus Reid</div>
+          <div class="testimonial-role">Business Strategy Consultant</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"The SEO results speak for themselves — we went from page 4 to ranking in the top 3 for our main keywords. Professional, communicative, and delivers on every promise."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SP</div>
+        <div>
+          <div class="testimonial-name">Sarah Park</div>
+          <div class="testimonial-role">Director, Prime Realty Group</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY WORK WITH ME -->
+<section id="why">
+  <span class="section-label">Why Me</span>
+  <h2 class="section-title">What Sets Me<br><em>Apart</em></h2>
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item reveal">
+        <span class="why-icon">🎯</span>
+        <div>
+          <div class="why-title">Detail-Oriented</div>
+          <div class="why-desc">I catch the small things that make a big difference — typos, inconsistencies, missed opportunities. Nothing slips through.</div>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-1">
+        <span class="why-icon">🔒</span>
+        <div>
+          <div class="why-title">Reliable</div>
+          <div class="why-desc">Deadlines are not suggestions. When I commit to a deliverable, it gets done — on time, every time.</div>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-2">
+        <span class="why-icon">🚀</span>
+        <div>
+          <div class="why-title">Fast Learner</div>
+          <div class="why-desc">New tools, new industries, new workflows — I adapt quickly and get up to speed without hand-holding.</div>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-3">
+        <span class="why-icon">💡</span>
+        <div>
+          <div class="why-title">Tech-Savvy</div>
+          <div class="why-desc">Comfortable with modern tools and always exploring what's next — so your business stays ahead, not behind.</div>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-4">
+        <span class="why-icon">📊</span>
+        <div>
+          <div class="why-title">Results-Driven</div>
+          <div class="why-desc">Every task I take on has a measurable outcome attached. I don't just complete work — I make sure it moves the needle.</div>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-icon">💬</span>
+        <div>
+          <div class="why-title">Strong Communication</div>
+          <div class="why-desc">Clear, proactive, and professional. You'll never wonder what I'm working on or when it'll be ready.</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-cta-box reveal reveal-delay-2">
+      <h3>"Your business deserves a partner, not just a task-doer."</h3>
+      <p>I bring strategic thinking to every engagement — whether it's a single project or an ongoing partnership. Let's talk about how I can help your specific situation.</p>
+      <a href="#contact" class="btn-gold">Start a Conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY LEARNING -->
+<section id="learning">
+  <span class="section-label">Growth Mindset</span>
+  <h2 class="section-title">Currently<br><em>Learning</em></h2>
+  <p class="section-sub">I believe in investing in skills before they're mainstream. Here's what I'm building expertise in right now.</p>
+  <div class="learning-grid">
+    <div class="learning-card reveal">
+      <div class="learning-icon">🤖</div>
+      <div class="learning-title">AI Automation</div>
+      <div class="learning-desc">Building no-code and low-code automations using Make.com, Zapier, and AI-native tools to create intelligent business workflows.</div>
+      <div class="learning-progress-bar">
+        <div class="learning-progress-fill" style="width: 65%"></div>
+      </div>
+      <div class="learning-pct">65% — Hands-on Projects Phase</div>
+    </div>
+    <div class="learning-card reveal reveal-delay-1">
+      <div class="learning-icon">✍️</div>
+      <div class="learning-title">Prompt Engineering</div>
+      <div class="learning-desc">Learning to craft precise, structured prompts for ChatGPT, Claude, and other LLMs to maximize output quality for business tasks.</div>
+      <div class="learning-progress-bar">
+        <div class="learning-progress-fill" style="width: 75%"></div>
+      </div>
+      <div class="learning-pct">75% — Applied Practice Phase</div>
+    </div>
+    <div class="learning-card reveal reveal-delay-2">
+      <div class="learning-icon">🔄</div>
+      <div class="learning-title">Workflow Optimization</div>
+      <div class="learning-desc">Studying lean operations and process design to help clients identify bottlenecks and build systems that scale efficiently.</div>
+      <div class="learning-progress-bar">
+        <div class="learning-progress-fill" style="width: 55%"></div>
+      </div>
+      <div class="learning-pct">55% — Framework Building Phase</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-label">Get in Touch</span>
+  <h2 class="section-title" style="color:var(--white)">Let's<br><em style="color:var(--gold)">Connect</em></h2>
+  <p class="section-sub">Ready to streamline your operations, grow your online presence, or explore what AI can do for your business? Let's talk.</p>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-channels">
+        <a href="mailto:hello@yourname.com" class="contact-channel">
+          <span class="contact-channel-icon">📧</span>
+          <div>
+            <div class="contact-channel-label">Email</div>
+            <div class="contact-channel-val">hello@yourname.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/yourname" class="contact-channel" target="_blank">
+          <span class="contact-channel-icon">💼</span>
+          <div>
+            <div class="contact-channel-label">LinkedIn</div>
+            <div class="contact-channel-val">linkedin.com/in/yourname</div>
+          </div>
+        </a>
+        <a href="https://wa.me/639XXXXXXXXX" class="contact-channel" target="_blank">
+          <span class="contact-channel-icon">💬</span>
+          <div>
+            <div class="contact-channel-label">WhatsApp</div>
+            <div class="contact-channel-val">+63 9XX XXX XXXX</div>
+          </div>
+        </a>
+        <a href="https://facebook.com/yourname" class="contact-channel" target="_blank">
+          <span class="contact-channel-icon">📱</span>
+          <div>
+            <div class="contact-channel-label">Facebook</div>
+            <div class="contact-channel-val">facebook.com/yourname</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Jane Smith" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="jane@company.com" required>
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">What do you need help with?</label>
+        <input type="text" class="form-input" placeholder="Virtual assistance, SEO, automation...">
+      </div>
+      <div class="form-field">
+        <label class="form-label">Tell me more</label>
+        <textarea class="form-textarea" placeholder="Describe your project, current challenges, and what success looks like for you..."></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="submit-btn">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Your<span>.</span>Name</div>
+  <p class="footer-tagline">Building efficient systems and helping businesses grow, one project at a time.</p>
+  <div class="footer-right">© 2025 Your Name. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (window.scrollY / total) * 100;
+    document.getElementById('scroll-bar').style.height = progress + '%';
+
+    // Navbar
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  revealElements.forEach(el => observer.observe(el));
+
+  // Counter animation
+  const counters = document.querySelectorAll('.impact-num[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.animated) {
+        entry.target.dataset.animated = true;
+        const target = parseInt(entry.target.dataset.target);
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          entry.target.textContent = Math.floor(current) + (target >= 500 ? '+' : '+');
+        }, 16);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('nav-mobile').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('nav-mobile').classList.remove('open');
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#2d7d5a';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
